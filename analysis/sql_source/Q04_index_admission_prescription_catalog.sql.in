@@ -1,0 +1,32 @@
+#standardSQL
+WITH {{prescribing_index_cohort}},
+prescription_rows AS (
+  SELECT c.subject_id, {{has_prescription_row}} AS has_prescription_row,
+    NULLIF(UPPER(TRIM(p.drug)), '') AS drug_name,
+    NULLIF(UPPER(TRIM(p.formulary_drug_cd)), '') AS formulary_code,
+    NULLIF(UPPER(TRIM(p.route)), '') AS route_code,
+    NULLIF(UPPER(TRIM(p.drug_type)), '') AS prescription_row_type,
+    {{order_covers_index(start="p.starttime", stop="p.stoptime", index="c.index_time")}} AS covers_index_time,
+    {{has_prescription_row}} AND
+      ({{invalid_order_interval(start="p.starttime", stop="p.stoptime")}}) AS atypical_timing
+  FROM cohort c
+  {{admission_prescription_join}}
+),
+study_groups AS (
+  SELECT '0_CONTROL' AS aggregation_level, subject_id, has_prescription_row, covers_index_time, atypical_timing,
+    CAST(NULL AS STRING) AS drug_name, CAST(NULL AS STRING) AS formulary_code,
+    CAST(NULL AS STRING) AS route_code, CAST(NULL AS STRING) AS prescription_row_type FROM prescription_rows
+  UNION ALL
+  SELECT '1_PRODUCT', subject_id, has_prescription_row, covers_index_time, atypical_timing,
+    drug_name, formulary_code, route_code, prescription_row_type FROM prescription_rows WHERE has_prescription_row
+)
+SELECT aggregation_level, drug_name, formulary_code, route_code, prescription_row_type,
+  COUNT(DISTINCT subject_id) AS n_patients,
+  COUNT(DISTINCT IF(has_prescription_row,subject_id,NULL)) AS n_patients_with_prescription_rows,
+  COUNTIF(has_prescription_row) AS n_prescription_rows,
+  COUNT(DISTINCT IF(covers_index_time,subject_id,NULL)) AS n_patients_with_order_covering_index,
+  COUNTIF(covers_index_time) AS n_order_rows_covering_index,
+  COUNTIF(atypical_timing) AS n_order_rows_with_atypical_timing
+FROM study_groups
+GROUP BY aggregation_level, drug_name, formulary_code, route_code, prescription_row_type
+ORDER BY aggregation_level, n_patients_with_order_covering_index DESC, n_prescription_rows DESC, drug_name, formulary_code, route_code, prescription_row_type;

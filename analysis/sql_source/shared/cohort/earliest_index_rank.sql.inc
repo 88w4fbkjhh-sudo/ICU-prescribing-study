@@ -1,0 +1,1 @@
+  QUALIFY DENSE_RANK() OVER (PARTITION BY subject_id ORDER BY index_time)=1

@@ -1,0 +1,52 @@
+#standardSQL
+-- Q07. Audit reasons for uncertainty and patient–agent pairs with a direct R result at the index time (MIMIC-IV 3.1).
+-- Each patient has one primary reason. Additional indicators can overlap.
+WITH {{index_cohort_with_panel}},
+{{iv_catalog_by_mode}},
+{{index_prescription_rows(cohort_projection="c.subject_id, c.organism_code, c.index_time, c.panel")}},
+{{index_orders_by_mode}},
+-- Patient-level classification
+per_patient AS (
+  SELECT subject_id, organism_code, LOGICAL_OR(has_prescription_source) AS has_prescription_source,
+{{index_agent_counts}},
+    COUNTIF({{additional_possible_agent(no_definite="n_definite_order_rows=0", possible="possible")}} AND sir='S')>0 AS possible_s,
+    COUNTIF({{additional_possible_agent(no_definite="n_definite_order_rows=0", possible="possible")}} AND agent={{unresolved_amp}})>0 AS possible_unresolved_amp,
+{{index_ast_and_order_counts}}
+  FROM pairs
+  GROUP BY subject_id, organism_code
+),
+classification AS (
+  SELECT p.*,
+    {{patient_category(s="n_s", r="n_r", possible_without_r="n_possible_without_definite_r", possible_with_s_or_amp="n_possible_s_or_uncertain_identity", indent="      ", before_end="\n    ")}}
+  FROM per_patient p
+)
+SELECT cat AS category, COALESCE(a.reason, 'no_patients') AS primary_reason,
+  COUNT(a.subject_id) AS patients,
+  COUNTIF(a.n_r>0) AS patients_with_definite_r, COALESCE(SUM(a.n_r),0) AS definite_r_pairs,
+  COUNTIF(a.n_i>0) AS with_definite_i, COUNTIF(a.n_conflict>0) AS with_conflicting_test,
+  COUNTIF(a.n_without_ast_code>0) AS with_definite_agent_without_ast_code,
+  COUNTIF(a.n_mapped_without_test_at_index>0) AS with_ast_code_but_no_test_at_index,
+  COUNTIF(a.possible_s) AS with_possible_agent_with_s,
+  COUNTIF(a.possible_unresolved_amp) AS with_unresolved_amp,
+  COUNTIF(a.n_possible_without_definite_r>0) AS with_possible_agent_without_definite_r
+FROM UNNEST([1,2,3,4,5]) AS cat
+LEFT JOIN (
+  SELECT c.*,
+    CASE
+      WHEN category=1 THEN 'at_least_one_s'
+      WHEN category=2 THEN 'all_r'
+      WHEN category=4 THEN 'no_active_iv_order_identified'
+      WHEN category=5 AND NOT has_prescription_source THEN 'no_prescription_source'
+      WHEN category=5 AND n_definite_agents=0 THEN 'possible_agents_only'
+      WHEN category=5 AND n_r=n_definite_agents THEN 'all_definite_agents_r_with_another_possible_agent_without_definite_r'
+      WHEN category=5 THEN 'partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp'
+      WHEN n_conflict>0 THEN 'conflicting_direct_test'
+      WHEN n_i>0 THEN 'i_result'
+      WHEN n_without_ast_code>0 THEN 'agent_without_mapped_ast_code'
+      WHEN n_mapped_without_test_at_index>0 THEN 'mapped_ast_code_but_no_test_at_index'
+      ELSE 'requires_review'
+    END AS reason
+  FROM classification c
+) a ON a.category=cat
+GROUP BY cat, primary_reason
+ORDER BY cat, primary_reason;

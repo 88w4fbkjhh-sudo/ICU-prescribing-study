@@ -1,0 +1,49 @@
+#standardSQL
+WITH {{prescribing_index_cohort}},
+{{iv_catalog_by_mode}},
+{{index_prescription_rows(cohort_projection="c.subject_id, c.index_time")}},
+prescription_source AS (
+  SELECT subject_id, COUNTIF(has_prescription_row) AS n_prescription_rows FROM prescription_rows GROUP BY subject_id
+),
+order_selection AS (
+  SELECT l.*, COALESCE(d.agent,{{unresolved_amp}}) AS agent, d.ast_code,
+    CASE WHEN d.order_mode IS NULL THEN 'unrecognized'
+         {{pb_order_mode}}
+         ELSE d.order_mode END AS order_mode,
+    {{index_order_timing(start="l.order_start", stop="l.order_stop", index="l.index_time", active="covers_index", uncertain="could_cover_index")}}
+  FROM prescription_rows l LEFT JOIN catalog d
+    {{iv_catalog_join(product="l.formulary_code", catalog_code="formulary_code", row="l.", separator="\n    ")}}
+  WHERE d.agent IS NOT NULL OR
+    ({{unresolved_amp_order(row="l.", product="l.formulary_code")}})
+),
+agents AS (
+  SELECT subject_id, agent, ast_code,
+    COUNTIF(order_mode='standard') AS standard_order_rows,
+    COUNTIF({{definite_order_exposure(standard="order_mode='standard'", active="covers_index")}}) AS definite_order_rows,
+    COUNTIF({{possible_order_exposure(uncertain="could_cover_index", nonstandard="order_mode<>'standard'", active="covers_index")}})>0 AS possible_exposure
+  FROM order_selection GROUP BY subject_id, agent, ast_code
+),
+per_patient AS (
+  SELECT s.subject_id, s.n_prescription_rows,
+    COUNTIF(m.definite_order_rows>0) AS n_definite_agents,
+    COUNTIF({{additional_possible_agent(no_definite="m.definite_order_rows=0", possible="m.possible_exposure")}}) AS n_additional_possible_agents,
+    COUNTIF(m.definite_order_rows>1) AS n_agents_with_overlapping_orders,
+    COALESCE(SUM(m.standard_order_rows),0) AS standard_order_rows,
+    COALESCE(SUM(m.definite_order_rows),0) AS definite_order_rows,
+    COALESCE(SUM(IF(m.ast_code IS NOT NULL,m.definite_order_rows,0)),0) AS definite_order_rows_with_mapped_ast_code
+  FROM prescription_source s LEFT JOIN agents m ON m.subject_id=s.subject_id
+  GROUP BY s.subject_id, s.n_prescription_rows
+)
+SELECT COUNT(*) AS n_index_patients,
+  COUNTIF(n_definite_agents>0) AS patients_with_definite_iv,
+  COUNTIF(n_definite_agents=0 AND n_additional_possible_agents>0) AS patients_with_possible_iv_only,
+  COUNTIF(n_prescription_rows>0 AND n_definite_agents=0 AND n_additional_possible_agents=0) AS patients_with_prescription_source_and_no_iv_identified,
+  COUNTIF(n_prescription_rows=0) AS patients_without_prescription_rows,
+  COUNTIF(n_definite_agents>0 AND n_additional_possible_agents>0) AS patients_with_definite_and_additional_possible_agent,
+  COUNTIF(n_definite_agents>=2) AS patients_with_at_least_two_definite_agents,
+  COALESCE(SUM(n_definite_agents),0) AS definite_patient_agent_pairs,
+  COALESCE(SUM(n_agents_with_overlapping_orders),0) AS pairs_with_overlapping_orders,
+  COALESCE(SUM(standard_order_rows),0) AS check_standard_iv_order_rows,
+  COALESCE(SUM(definite_order_rows),0) AS check_standard_order_rows_at_index,
+  COALESCE(SUM(definite_order_rows_with_mapped_ast_code),0) AS check_order_rows_with_ast_code_at_index
+FROM per_patient;

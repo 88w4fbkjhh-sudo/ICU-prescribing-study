@@ -1,0 +1,12 @@
+    {{definite_ast_count(definite="n_definite_order_rows>0", result="S")}} AS n_s,
+    {{definite_ast_count(definite="n_definite_order_rows>0", result="I")}} AS n_i,
+    {{definite_ast_count(definite="n_definite_order_rows>0", result="R")}} AS n_r,
+    {{definite_ast_count(definite="n_definite_order_rows>0", result="CONFLICT")}} AS n_conflict,
+    COUNTIF(n_definite_order_rows>0 AND ast_code IS NULL) AS n_without_ast_code,
+    COUNTIF(n_definite_order_rows>0 AND ast_code IS NOT NULL AND sir IS NULL) AS n_mapped_without_test_at_index,
+    COUNTIF({{additional_possible_agent(no_definite="n_definite_order_rows=0", possible="possible")}} AND ({{possible_s_or_unresolved_amp}})) AS n_possible_s_or_uncertain_identity,
+    COUNTIF({{additional_possible_agent(no_definite="n_definite_order_rows=0", possible="possible")}} AND {{possible_agent_lacks_r(missing="'ABSENT'")}}) AS n_possible_without_definite_r,
+    COUNTIF(n_definite_order_rows>1) AS n_pairs_with_overlapping_orders,
+    SUM(n_standard_order_rows) AS standard_order_rows,
+    SUM(n_definite_order_rows) AS definite_order_rows,
+    SUM(IF(ast_code IS NOT NULL,n_definite_order_rows,0)) AS order_rows_with_ast_code

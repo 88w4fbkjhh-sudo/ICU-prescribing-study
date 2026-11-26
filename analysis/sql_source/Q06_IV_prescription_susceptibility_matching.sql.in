@@ -1,0 +1,54 @@
+#standardSQL
+-- Q06. Match IV prescriptions to direct susceptibility tests for the index isolate (MIMIC-IV 3.1).
+-- The aggregate table uses the categories and feasibility denominator specified in the protocol.
+WITH {{index_cohort_with_panel}},
+{{iv_catalog_by_mode}},
+{{index_prescription_rows(cohort_projection="c.subject_id, c.organism_code, c.index_time, c.panel")}},
+{{index_orders_by_mode}},
+-- Patient-level classification
+per_patient AS (
+  SELECT subject_id, organism_code, LOGICAL_OR(has_prescription_source) AS has_prescription_source,
+{{index_agent_counts}},
+{{index_ast_and_order_counts}}
+  FROM pairs
+  GROUP BY subject_id, organism_code
+),
+classification AS (
+  SELECT p.*,
+    {{patient_category(s="n_s", r="n_r", possible_without_r="n_possible_without_definite_r", possible_with_s_or_amp="n_possible_s_or_uncertain_identity", indent="      ", before_end="\n    ")}}
+  FROM per_patient p
+),
+group_summary AS (
+  SELECT study_group, COUNT(*) AS index_patients, COUNT(DISTINCT subject_id) AS distinct_patients,
+    COUNTIF(category=1) AS c1_at_least_one_s,
+    COUNTIF(category=2) AS c2_all_r,
+    COUNTIF(category=3) AS c3_iv_with_i_conflict_or_missing_test,
+    COUNTIF(category=4) AS c4_no_iv_order_identified,
+    COUNTIF(category=5) AS c5_uncertain_exposure,
+    COUNTIF(n_definite_agents>0) AS patients_with_definite_iv,
+    COUNTIF(n_definite_agents=0 AND n_possible_agents>0) AS patients_with_possible_iv_only,
+    COUNTIF(NOT has_prescription_source) AS patients_without_prescription_source,
+    COUNTIF(n_definite_agents>0 AND n_possible_agents>0) AS patients_with_definite_and_additional_possible_agent,
+    COUNTIF(n_definite_agents>=2) AS patients_with_at_least_two_definite_agents,
+    SUM(n_definite_agents) AS definite_pairs, SUM(n_s) AS pairs_s, SUM(n_i) AS pairs_i,
+    SUM(n_r) AS pairs_r, SUM(n_conflict) AS conflicting_pairs,
+    SUM(n_without_ast_code) AS pairs_without_ast_code, SUM(n_mapped_without_test_at_index) AS pairs_with_ast_code_but_no_test_at_index,
+    SUM(n_pairs_with_overlapping_orders) AS pairs_with_overlapping_orders,
+    SUM(standard_order_rows) AS standard_iv_order_rows, SUM(definite_order_rows) AS definite_order_rows_at_index,
+    SUM(order_rows_with_ast_code) AS definite_order_rows_with_ast_code
+  FROM classification
+  CROSS JOIN UNNEST(['TOTAL', CASE organism_code WHEN {{ecoli_code}} THEN {{ecoli_report_name}}
+                                       WHEN {{kpneumoniae_code}} THEN {{kpneumoniae_report_name}} END]) AS study_group
+  GROUP BY study_group
+)
+SELECT a.*,
+  c1_at_least_one_s+c2_all_r AS n_interpretable,
+  index_patients-c4_no_iv_order_identified AS interpretability_denominator,
+  ROUND(100*SAFE_DIVIDE(c1_at_least_one_s+c2_all_r,
+                        index_patients-c4_no_iv_order_identified),1) AS interpretability_pct,
+  index_patients-(c1_at_least_one_s+c2_all_r+c3_iv_with_i_conflict_or_missing_test
+                  +c4_no_iv_order_identified+c5_uncertain_exposure) AS category_balance_difference,
+  definite_pairs-(pairs_s+pairs_i+pairs_r+conflicting_pairs+pairs_without_ast_code
+                 +pairs_with_ast_code_but_no_test_at_index) AS pair_balance_difference
+FROM group_summary a
+ORDER BY IF(study_group='TOTAL',0,1), study_group;

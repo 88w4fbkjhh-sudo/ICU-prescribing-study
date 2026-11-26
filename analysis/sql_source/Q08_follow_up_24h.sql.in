@@ -1,0 +1,119 @@
+#standardSQL
+-- Q08. Find the first documented match between a definite active IV prescription and a direct S result in (index time, index time + 24 h].
+WITH {{adult_icu_stays}},
+{{index_microbiology}},
+{{eligible_direct_tests}},
+{{index_times_with_results}},
+{{assign_index_to_icu(extra_columns=",\n    MAX(i.outtime) AS icu_exit_time, ANY_VALUE(z.results) AS results")}},
+{{earliest_eligible_events}},
+cohort AS (
+  SELECT p.* EXCEPT(results), DATETIME_ADD(index_time, INTERVAL 24 HOUR) AS followup_horizon,
+    ARRAY(
+      SELECT AS STRUCT test_code,
+        IF(COUNT(DISTINCT IF(test_update_time=p.index_time,sir,NULL))=1,
+           MIN(IF(test_update_time=p.index_time,sir,NULL)),NULL) AS sir,
+        COUNTIF(test_update_time IS NULL OR test_update_time<>p.index_time)=0 AND COUNT(DISTINCT sir)=1 AS stable
+      FROM UNNEST(p.results) GROUP BY test_code
+    ) AS panel
+  FROM earliest_events p
+{{unique_earliest_isolate(patient_id="p.subject_id")}}
+),
+{{iv_catalog_by_class}},
+orders AS (
+  SELECT c.*, a.deathtime, a.hospital_expire_flag, a.hadm_id IS NOT NULL AS has_admission_record,
+    {{has_prescription_row}} AS has_prescription_row, p.starttime AS order_start, p.stoptime AS order_stop,
+    UPPER(TRIM(p.formulary_drug_cd)) AS product_code, UPPER(TRIM(p.route)) AS route_code,
+    UPPER(TRIM(p.drug_type)) AS order_type, UPPER(TRIM(p.drug)) AS drug_name
+  FROM cohort c
+  LEFT JOIN `physionet-data.mimiciv_3_1_hosp.admissions` a USING(subject_id,hadm_id)
+  {{admission_prescription_join}}
+),
+baseline AS (
+  SELECT o.subject_id, o.organism_code, o.index_time, o.followup_horizon,
+    LEAST(icu_exit_time,COALESCE(deathtime,icu_exit_time)) AS followup_end,
+    IF(deathtime<=icu_exit_time,'death','icu_exit') AS followup_end_reason,
+    has_admission_record AND (deathtime>=index_time OR (deathtime IS NULL AND hospital_expire_flag=0))
+      AS valid_chronology,
+    NOT EXISTS(SELECT 1 FROM UNNEST(o.panel) x WHERE NOT x.stable) AS stable_panel,
+    o.has_prescription_row, o.order_start, o.order_stop,
+    COALESCE(d.agent,IF({{unresolved_amp_order(row="", product="o.product_code")}},
+                           {{unresolved_amp}},NULL)) AS agent,
+    {{standard_catalog_order(route="route_code")}},
+    {{direct_ast_for_order(order="o", test="x")}} AS sir
+  FROM orders o LEFT JOIN catalog d
+    {{iv_catalog_join(product="o.product_code", catalog_code="product_code", row="", separator=" ")}}
+),
+order_windows AS (
+  SELECT b.*,
+    {{index_order_timing(start="order_start", stop="order_stop", index="index_time", active="active_at_index", uncertain="uncertain_timing")}},
+    GREATEST(DATETIME_ADD(index_time,INTERVAL 1 MICROSECOND), COALESCE(order_start,index_time)) AS earliest_possible_time
+  FROM baseline b
+),
+agents AS (
+  SELECT subject_id, organism_code, index_time, followup_horizon, followup_end, followup_end_reason, valid_chronology, stable_panel,
+    agent, sir, LOGICAL_OR(has_prescription_row) AS has_prescription_source,
+    COUNTIF({{definite_order_exposure(standard="standard", active="active_at_index")}})>0 AS definite,
+    COUNTIF(agent IS NOT NULL AND ({{possible_order_exposure(uncertain="uncertain_timing", nonstandard="NOT standard", active="active_at_index")}}))>0 AS possible,
+    MIN(IF(standard AND sir='S' AND order_start>index_time AND order_start<order_stop
+           AND order_start<=followup_horizon AND order_start<followup_end, order_start,NULL)) AS first_definite_pair_time,
+    MIN(IF(({{possible_s_or_unresolved_amp}})
+           AND (NOT standard OR {{invalid_order_interval(start="order_start", stop="order_stop")}})
+           AND earliest_possible_time<=followup_horizon AND earliest_possible_time<followup_end
+           AND (order_stop IS NULL OR order_stop<=order_start OR earliest_possible_time<order_stop), earliest_possible_time,NULL)) AS first_possible_pair_time
+  FROM order_windows
+  GROUP BY subject_id,organism_code,index_time,followup_horizon,followup_end,followup_end_reason,valid_chronology,stable_panel,agent,sir
+),
+patients AS (
+  SELECT subject_id,organism_code,index_time,followup_horizon,followup_end,followup_end_reason,valid_chronology,stable_panel,
+    LOGICAL_OR(has_prescription_source) AS has_prescription_source, COUNTIF(definite) AS n_definite_agents,
+    {{definite_ast_count(definite="definite", result="S")}} AS n_S, {{definite_ast_count(definite="definite", result="R")}} AS n_R,
+    COUNTIF({{additional_possible_agent(no_definite="NOT definite", possible="possible")}}) AS n_possible_agents,
+    COUNTIF({{additional_possible_agent(no_definite="NOT definite", possible="possible")}} AND {{possible_agent_lacks_r(missing="''")}}) AS n_possible_agents_without_definite_r,
+    COUNTIF({{additional_possible_agent(no_definite="NOT definite", possible="possible")}} AND ({{possible_s_or_unresolved_amp}})) AS n_possible_agents_with_s_or_unresolved_amp,
+    MIN(first_definite_pair_time) AS t_S, MIN(first_possible_pair_time) AS possible_pair_time
+  FROM agents
+  GROUP BY subject_id,organism_code,index_time,followup_horizon,followup_end,followup_end_reason,valid_chronology,stable_panel
+),
+categories AS (
+  SELECT p.*, {{patient_category(s="n_S", r="n_R", possible_without_r="n_possible_agents_without_definite_r", possible_with_s_or_amp="n_possible_agents_with_s_or_unresolved_amp", indent="    ", before_end=" ")}}
+  FROM patients p
+),
+results AS (
+  SELECT c.*, CASE
+    WHEN category=1 THEN 'outside_followup_analysis'
+    WHEN NOT stable_panel OR NOT COALESCE(valid_chronology,FALSE) THEN 'unevaluable'
+    WHEN t_S IS NOT NULL THEN 'event'
+    WHEN followup_end<=followup_horizon THEN followup_end_reason
+    WHEN NOT has_prescription_source OR possible_pair_time IS NOT NULL THEN 'uncertain'
+    ELSE 'no_event_by_24h' END AS outcome
+  FROM categories c
+),
+study_groups AS (
+  SELECT r.*, study_group,
+    IF(outcome='event',DATETIME_DIFF(t_S,index_time,MICROSECOND)/3600000000.0,NULL) AS hours
+  FROM results r
+  CROSS JOIN UNNEST(['TOTAL',IF(organism_code={{ecoli_code}},{{ecoli_report_name}},{{kpneumoniae_report_name}})]) study_group
+),
+summary_statistics AS (
+  SELECT g.*, PERCENTILE_CONT(hours,0.5) OVER(PARTITION BY study_group) AS median_hours
+  FROM study_groups g
+)
+SELECT study_group, COUNT(*) AS index_patients, COUNTIF(category<>1) AS eligible_patients,
+  COUNTIF(category=2) AS c2, COUNTIF(category=3) AS c3,
+  COUNTIF(category=4) AS c4, COUNTIF(category=5) AS c5,
+  COUNTIF(outcome='event') AS first_definite_pair_with_new_order,
+  COUNTIF(outcome='no_event_by_24h') AS no_documented_s_pair_through_24h,
+  COUNTIF(outcome='icu_exit') AS icu_exit_without_definite_event,
+  COUNTIF(outcome='death') AS death_without_definite_event,
+  COUNTIF(outcome='uncertain') AS uncertain_exposure_through_24h,
+  COUNTIF(outcome='unevaluable') AS unevaluable_panel_or_chronology,
+  COUNTIF(NOT stable_panel) AS unstable_panel_in_full_index_cohort,
+  COUNTIF(outcome IN ('event','no_event_by_24h')) AS evaluable_patients,
+  COUNTIF(outcome='event' AND possible_pair_time<t_S) AS events_with_an_earlier_possible_pair,
+  COUNTIF(outcome IN ('icu_exit','death') AND (NOT has_prescription_source OR possible_pair_time IS NOT NULL))
+    AS interrupted_followup_with_uncertain_exposure,
+  ROUND(MIN(hours),2) AS hours_min, ROUND(MAX(median_hours),2) AS hours_median, ROUND(MAX(hours),2) AS hours_max,
+  COUNTIF(category<>1)-COUNTIF(outcome IN
+    ('event','no_event_by_24h','icu_exit','death','uncertain','unevaluable')) AS followup_balance_difference
+FROM summary_statistics GROUP BY study_group
+ORDER BY IF(study_group='TOTAL',0,1), study_group;

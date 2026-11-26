@@ -1,0 +1,1 @@
+COALESCE(sir,{{missing}})<>'R'
