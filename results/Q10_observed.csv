@@ -1,0 +1,4 @@
+study_group,n,with_s,duplicate_patients,n_mono,s_mono,n_multiple,s_multiple,n_uncertain_specimens,ref_n,ref_s,check_passed
+TOTAL,162,140,0,145,125,17,15,0,162,140,true
+E. coli,106,94,0,98,88,8,6,0,106,94,true
+K. pneumoniae,56,46,0,47,37,9,9,0,56,46,true

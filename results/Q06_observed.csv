@@ -1,0 +1,4 @@
+study_group,index_patients,distinct_patients,c1_at_least_one_s,c2_all_r,c3_iv_with_i_conflict_or_missing_test,c4_no_iv_order_identified,c5_uncertain_exposure,patients_with_definite_iv,patients_with_possible_iv_only,patients_without_prescription_source,patients_with_definite_and_additional_possible_agent,patients_with_at_least_two_definite_agents,definite_pairs,pairs_s,pairs_i,pairs_r,conflicting_pairs,pairs_without_ast_code,pairs_with_ast_code_but_no_test_at_index,pairs_with_overlapping_orders,standard_iv_order_rows,definite_order_rows_at_index,definite_order_rows_with_ast_code,n_interpretable,interpretability_denominator,interpretability_pct,category_balance_difference,pair_balance_difference
+TOTAL,162,162,140,0,7,4,11,150,7,1,77,79,254,151,1,2,0,98,2,12,3163,268,162,140,158,88.6,0,0
+E. coli,106,106,94,0,4,3,5,100,3,0,53,56,174,103,1,2,0,67,1,10,2045,186,112,94,103,91.3,0,0
+K. pneumoniae,56,56,46,0,3,1,6,50,4,1,24,23,80,48,0,0,0,31,1,2,1118,82,50,46,55,83.6,0,0

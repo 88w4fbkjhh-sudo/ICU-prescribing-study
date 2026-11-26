@@ -1,0 +1,261 @@
+query_id,row_key,metric,observed_value,expected_value,observed_rows,passed
+Q06,E. coli,c1_at_least_one_s,94,94,1,true
+Q06,E. coli,c2_all_r,0,0,1,true
+Q06,E. coli,c3_iv_with_i_conflict_or_missing_test,4,4,1,true
+Q06,E. coli,c4_no_iv_order_identified,3,3,1,true
+Q06,E. coli,c5_uncertain_exposure,5,5,1,true
+Q06,E. coli,category_balance_difference,0,0,1,true
+Q06,E. coli,pair_balance_difference,0,0,1,true
+Q06,E. coli,interpretability_pct,91.3,91.3,1,true
+Q06,E. coli,standard_iv_order_rows,2045,2045,1,true
+Q06,E. coli,definite_order_rows_with_ast_code,112,112,1,true
+Q06,E. coli,definite_order_rows_at_index,186,186,1,true
+Q06,E. coli,n_interpretable,94,94,1,true
+Q06,E. coli,interpretability_denominator,103,103,1,true
+Q06,E. coli,patients_with_definite_and_additional_possible_agent,53,53,1,true
+Q06,E. coli,patients_with_definite_iv,100,100,1,true
+Q06,E. coli,patients_with_at_least_two_definite_agents,56,56,1,true
+Q06,E. coli,distinct_patients,106,106,1,true
+Q06,E. coli,patients_without_prescription_source,0,0,1,true
+Q06,E. coli,index_patients,106,106,1,true
+Q06,E. coli,patients_with_possible_iv_only,3,3,1,true
+Q06,E. coli,pairs_i,1,1,1,true
+Q06,E. coli,pairs_r,2,2,1,true
+Q06,E. coli,pairs_s,103,103,1,true
+Q06,E. coli,definite_pairs,174,174,1,true
+Q06,E. coli,conflicting_pairs,0,0,1,true
+Q06,E. coli,pairs_with_ast_code_but_no_test_at_index,1,1,1,true
+Q06,E. coli,pairs_with_overlapping_orders,10,10,1,true
+Q06,E. coli,pairs_without_ast_code,67,67,1,true
+Q06,K. pneumoniae,c1_at_least_one_s,46,46,1,true
+Q06,K. pneumoniae,c2_all_r,0,0,1,true
+Q06,K. pneumoniae,c3_iv_with_i_conflict_or_missing_test,3,3,1,true
+Q06,K. pneumoniae,c4_no_iv_order_identified,1,1,1,true
+Q06,K. pneumoniae,c5_uncertain_exposure,6,6,1,true
+Q06,K. pneumoniae,category_balance_difference,0,0,1,true
+Q06,K. pneumoniae,pair_balance_difference,0,0,1,true
+Q06,K. pneumoniae,interpretability_pct,83.6,83.6,1,true
+Q06,K. pneumoniae,standard_iv_order_rows,1118,1118,1,true
+Q06,K. pneumoniae,definite_order_rows_with_ast_code,50,50,1,true
+Q06,K. pneumoniae,definite_order_rows_at_index,82,82,1,true
+Q06,K. pneumoniae,n_interpretable,46,46,1,true
+Q06,K. pneumoniae,interpretability_denominator,55,55,1,true
+Q06,K. pneumoniae,patients_with_definite_and_additional_possible_agent,24,24,1,true
+Q06,K. pneumoniae,patients_with_definite_iv,50,50,1,true
+Q06,K. pneumoniae,patients_with_at_least_two_definite_agents,23,23,1,true
+Q06,K. pneumoniae,distinct_patients,56,56,1,true
+Q06,K. pneumoniae,patients_without_prescription_source,1,1,1,true
+Q06,K. pneumoniae,index_patients,56,56,1,true
+Q06,K. pneumoniae,patients_with_possible_iv_only,4,4,1,true
+Q06,K. pneumoniae,pairs_i,0,0,1,true
+Q06,K. pneumoniae,pairs_r,0,0,1,true
+Q06,K. pneumoniae,pairs_s,48,48,1,true
+Q06,K. pneumoniae,definite_pairs,80,80,1,true
+Q06,K. pneumoniae,conflicting_pairs,0,0,1,true
+Q06,K. pneumoniae,pairs_with_ast_code_but_no_test_at_index,1,1,1,true
+Q06,K. pneumoniae,pairs_with_overlapping_orders,2,2,1,true
+Q06,K. pneumoniae,pairs_without_ast_code,31,31,1,true
+Q06,TOTAL,c1_at_least_one_s,140,140,1,true
+Q06,TOTAL,c2_all_r,0,0,1,true
+Q06,TOTAL,c3_iv_with_i_conflict_or_missing_test,7,7,1,true
+Q06,TOTAL,c4_no_iv_order_identified,4,4,1,true
+Q06,TOTAL,c5_uncertain_exposure,11,11,1,true
+Q06,TOTAL,category_balance_difference,0,0,1,true
+Q06,TOTAL,pair_balance_difference,0,0,1,true
+Q06,TOTAL,interpretability_pct,88.6,88.6,1,true
+Q06,TOTAL,standard_iv_order_rows,3163,3163,1,true
+Q06,TOTAL,definite_order_rows_with_ast_code,162,162,1,true
+Q06,TOTAL,definite_order_rows_at_index,268,268,1,true
+Q06,TOTAL,n_interpretable,140,140,1,true
+Q06,TOTAL,interpretability_denominator,158,158,1,true
+Q06,TOTAL,patients_with_definite_and_additional_possible_agent,77,77,1,true
+Q06,TOTAL,patients_with_definite_iv,150,150,1,true
+Q06,TOTAL,patients_with_at_least_two_definite_agents,79,79,1,true
+Q06,TOTAL,distinct_patients,162,162,1,true
+Q06,TOTAL,patients_without_prescription_source,1,1,1,true
+Q06,TOTAL,index_patients,162,162,1,true
+Q06,TOTAL,patients_with_possible_iv_only,7,7,1,true
+Q06,TOTAL,pairs_i,1,1,1,true
+Q06,TOTAL,pairs_r,2,2,1,true
+Q06,TOTAL,pairs_s,151,151,1,true
+Q06,TOTAL,definite_pairs,254,254,1,true
+Q06,TOTAL,conflicting_pairs,0,0,1,true
+Q06,TOTAL,pairs_with_ast_code_but_no_test_at_index,2,2,1,true
+Q06,TOTAL,pairs_with_overlapping_orders,12,12,1,true
+Q06,TOTAL,pairs_without_ast_code,98,98,1,true
+Q07,1 / at_least_one_s,with_unresolved_amp,1,1,1,true
+Q07,1 / at_least_one_s,with_definite_i,1,1,1,true
+Q07,1 / at_least_one_s,with_ast_code_but_no_test_at_index,1,1,1,true
+Q07,1 / at_least_one_s,with_definite_agent_without_ast_code,70,70,1,true
+Q07,1 / at_least_one_s,with_possible_agent_with_s,34,34,1,true
+Q07,1 / at_least_one_s,with_possible_agent_without_definite_r,63,63,1,true
+Q07,1 / at_least_one_s,with_conflicting_test,0,0,1,true
+Q07,1 / at_least_one_s,patients,140,140,1,true
+Q07,1 / at_least_one_s,patients_with_definite_r,1,1,1,true
+Q07,1 / at_least_one_s,definite_r_pairs,1,1,1,true
+Q07,2 / no_patients,with_unresolved_amp,0,0,1,true
+Q07,2 / no_patients,with_definite_i,0,0,1,true
+Q07,2 / no_patients,with_ast_code_but_no_test_at_index,0,0,1,true
+Q07,2 / no_patients,with_definite_agent_without_ast_code,0,0,1,true
+Q07,2 / no_patients,with_possible_agent_with_s,0,0,1,true
+Q07,2 / no_patients,with_possible_agent_without_definite_r,0,0,1,true
+Q07,2 / no_patients,with_conflicting_test,0,0,1,true
+Q07,2 / no_patients,patients,0,0,1,true
+Q07,2 / no_patients,patients_with_definite_r,0,0,1,true
+Q07,2 / no_patients,definite_r_pairs,0,0,1,true
+Q07,3 / mapped_ast_code_but_no_test_at_index,with_unresolved_amp,0,0,1,true
+Q07,3 / mapped_ast_code_but_no_test_at_index,with_definite_i,0,0,1,true
+Q07,3 / mapped_ast_code_but_no_test_at_index,with_ast_code_but_no_test_at_index,1,1,1,true
+Q07,3 / mapped_ast_code_but_no_test_at_index,with_definite_agent_without_ast_code,0,0,1,true
+Q07,3 / mapped_ast_code_but_no_test_at_index,with_possible_agent_with_s,0,0,1,true
+Q07,3 / mapped_ast_code_but_no_test_at_index,with_possible_agent_without_definite_r,0,0,1,true
+Q07,3 / mapped_ast_code_but_no_test_at_index,with_conflicting_test,0,0,1,true
+Q07,3 / mapped_ast_code_but_no_test_at_index,patients,1,1,1,true
+Q07,3 / mapped_ast_code_but_no_test_at_index,patients_with_definite_r,0,0,1,true
+Q07,3 / mapped_ast_code_but_no_test_at_index,definite_r_pairs,0,0,1,true
+Q07,3 / agent_without_mapped_ast_code,with_unresolved_amp,0,0,1,true
+Q07,3 / agent_without_mapped_ast_code,with_definite_i,0,0,1,true
+Q07,3 / agent_without_mapped_ast_code,with_ast_code_but_no_test_at_index,0,0,1,true
+Q07,3 / agent_without_mapped_ast_code,with_definite_agent_without_ast_code,6,6,1,true
+Q07,3 / agent_without_mapped_ast_code,with_possible_agent_with_s,0,0,1,true
+Q07,3 / agent_without_mapped_ast_code,with_possible_agent_without_definite_r,2,2,1,true
+Q07,3 / agent_without_mapped_ast_code,with_conflicting_test,0,0,1,true
+Q07,3 / agent_without_mapped_ast_code,patients,6,6,1,true
+Q07,3 / agent_without_mapped_ast_code,patients_with_definite_r,1,1,1,true
+Q07,3 / agent_without_mapped_ast_code,definite_r_pairs,1,1,1,true
+Q07,4 / no_active_iv_order_identified,with_unresolved_amp,0,0,1,true
+Q07,4 / no_active_iv_order_identified,with_definite_i,0,0,1,true
+Q07,4 / no_active_iv_order_identified,with_ast_code_but_no_test_at_index,0,0,1,true
+Q07,4 / no_active_iv_order_identified,with_definite_agent_without_ast_code,0,0,1,true
+Q07,4 / no_active_iv_order_identified,with_possible_agent_with_s,0,0,1,true
+Q07,4 / no_active_iv_order_identified,with_possible_agent_without_definite_r,0,0,1,true
+Q07,4 / no_active_iv_order_identified,with_conflicting_test,0,0,1,true
+Q07,4 / no_active_iv_order_identified,patients,4,4,1,true
+Q07,4 / no_active_iv_order_identified,patients_with_definite_r,0,0,1,true
+Q07,4 / no_active_iv_order_identified,definite_r_pairs,0,0,1,true
+Q07,5 / no_prescription_source,with_unresolved_amp,0,0,1,true
+Q07,5 / no_prescription_source,with_definite_i,0,0,1,true
+Q07,5 / no_prescription_source,with_ast_code_but_no_test_at_index,0,0,1,true
+Q07,5 / no_prescription_source,with_definite_agent_without_ast_code,0,0,1,true
+Q07,5 / no_prescription_source,with_possible_agent_with_s,0,0,1,true
+Q07,5 / no_prescription_source,with_possible_agent_without_definite_r,0,0,1,true
+Q07,5 / no_prescription_source,with_conflicting_test,0,0,1,true
+Q07,5 / no_prescription_source,patients,1,1,1,true
+Q07,5 / no_prescription_source,patients_with_definite_r,0,0,1,true
+Q07,5 / no_prescription_source,definite_r_pairs,0,0,1,true
+Q07,5 / possible_agents_only,with_unresolved_amp,0,0,1,true
+Q07,5 / possible_agents_only,with_definite_i,0,0,1,true
+Q07,5 / possible_agents_only,with_ast_code_but_no_test_at_index,0,0,1,true
+Q07,5 / possible_agents_only,with_definite_agent_without_ast_code,0,0,1,true
+Q07,5 / possible_agents_only,with_possible_agent_with_s,4,4,1,true
+Q07,5 / possible_agents_only,with_possible_agent_without_definite_r,7,7,1,true
+Q07,5 / possible_agents_only,with_conflicting_test,0,0,1,true
+Q07,5 / possible_agents_only,patients,7,7,1,true
+Q07,5 / possible_agents_only,patients_with_definite_r,0,0,1,true
+Q07,5 / possible_agents_only,definite_r_pairs,0,0,1,true
+Q07,5 / partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp,with_unresolved_amp,0,0,1,true
+Q07,5 / partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp,with_definite_i,0,0,1,true
+Q07,5 / partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp,with_ast_code_but_no_test_at_index,0,0,1,true
+Q07,5 / partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp,with_definite_agent_without_ast_code,3,3,1,true
+Q07,5 / partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp,with_possible_agent_with_s,3,3,1,true
+Q07,5 / partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp,with_possible_agent_without_definite_r,3,3,1,true
+Q07,5 / partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp,with_conflicting_test,0,0,1,true
+Q07,5 / partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp,patients,3,3,1,true
+Q07,5 / partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp,patients_with_definite_r,0,0,1,true
+Q07,5 / partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp,definite_r_pairs,0,0,1,true
+Q08,E. coli,c2,0,0,1,true
+Q08,E. coli,c3,4,4,1,true
+Q08,E. coli,c4,3,3,1,true
+Q08,E. coli,c5,5,5,1,true
+Q08,E. coli,followup_balance_difference,0,0,1,true
+Q08,E. coli,unstable_panel_in_full_index_cohort,0,0,1,true
+Q08,E. coli,death_without_definite_event,2,2,1,true
+Q08,E. coli,interrupted_followup_with_uncertain_exposure,0,0,1,true
+Q08,E. coli,eligible_patients,12,12,1,true
+Q08,E. coli,evaluable_patients,8,8,1,true
+Q08,E. coli,events_with_an_earlier_possible_pair,3,3,1,true
+Q08,E. coli,uncertain_exposure_through_24h,1,1,1,true
+Q08,E. coli,no_documented_s_pair_through_24h,0,0,1,true
+Q08,E. coli,icu_exit_without_definite_event,1,1,1,true
+Q08,E. coli,hours_max,11.55,11.55,1,true
+Q08,E. coli,hours_median,4.3,4.3,1,true
+Q08,E. coli,hours_min,0.13,0.13,1,true
+Q08,E. coli,index_patients,106,106,1,true
+Q08,E. coli,unevaluable_panel_or_chronology,0,0,1,true
+Q08,E. coli,first_definite_pair_with_new_order,8,8,1,true
+Q08,K. pneumoniae,c2,0,0,1,true
+Q08,K. pneumoniae,c3,3,3,1,true
+Q08,K. pneumoniae,c4,1,1,1,true
+Q08,K. pneumoniae,c5,6,6,1,true
+Q08,K. pneumoniae,followup_balance_difference,0,0,1,true
+Q08,K. pneumoniae,unstable_panel_in_full_index_cohort,0,0,1,true
+Q08,K. pneumoniae,death_without_definite_event,0,0,1,true
+Q08,K. pneumoniae,interrupted_followup_with_uncertain_exposure,0,0,1,true
+Q08,K. pneumoniae,eligible_patients,10,10,1,true
+Q08,K. pneumoniae,evaluable_patients,9,9,1,true
+Q08,K. pneumoniae,events_with_an_earlier_possible_pair,4,4,1,true
+Q08,K. pneumoniae,uncertain_exposure_through_24h,1,1,1,true
+Q08,K. pneumoniae,no_documented_s_pair_through_24h,3,3,1,true
+Q08,K. pneumoniae,icu_exit_without_definite_event,0,0,1,true
+Q08,K. pneumoniae,hours_max,22.2,22.2,1,true
+Q08,K. pneumoniae,hours_median,12.87,12.87,1,true
+Q08,K. pneumoniae,hours_min,2.37,2.37,1,true
+Q08,K. pneumoniae,index_patients,56,56,1,true
+Q08,K. pneumoniae,unevaluable_panel_or_chronology,0,0,1,true
+Q08,K. pneumoniae,first_definite_pair_with_new_order,6,6,1,true
+Q08,TOTAL,c2,0,0,1,true
+Q08,TOTAL,c3,7,7,1,true
+Q08,TOTAL,c4,4,4,1,true
+Q08,TOTAL,c5,11,11,1,true
+Q08,TOTAL,followup_balance_difference,0,0,1,true
+Q08,TOTAL,unstable_panel_in_full_index_cohort,0,0,1,true
+Q08,TOTAL,death_without_definite_event,2,2,1,true
+Q08,TOTAL,interrupted_followup_with_uncertain_exposure,0,0,1,true
+Q08,TOTAL,eligible_patients,22,22,1,true
+Q08,TOTAL,evaluable_patients,17,17,1,true
+Q08,TOTAL,events_with_an_earlier_possible_pair,7,7,1,true
+Q08,TOTAL,uncertain_exposure_through_24h,2,2,1,true
+Q08,TOTAL,no_documented_s_pair_through_24h,3,3,1,true
+Q08,TOTAL,icu_exit_without_definite_event,1,1,1,true
+Q08,TOTAL,hours_max,22.2,22.2,1,true
+Q08,TOTAL,hours_median,5.82,5.82,1,true
+Q08,TOTAL,hours_min,0.13,0.13,1,true
+Q08,TOTAL,index_patients,162,162,1,true
+Q08,TOTAL,unevaluable_panel_or_chronology,0,0,1,true
+Q08,TOTAL,first_definite_pair_with_new_order,14,14,1,true
+Q09,definite_iv_without_additional_possible_agents,with_s,68,68,1,true
+Q09,definite_iv_without_additional_possible_agents,difference_vs_primary_pp,6.7,6.7,1,true
+Q09,definite_iv_without_additional_possible_agents,excluded_specimens_with_uncertain_composition,,,1,true
+Q09,definite_iv_without_additional_possible_agents,excluded_specimens_with_multiple_organism_codes,,,1,true
+Q09,definite_iv_without_additional_possible_agents,denominator,73,73,1,true
+Q09,definite_iv_without_additional_possible_agents,percent,93.2,93.2,1,true
+Q09,monomicrobial_specimens_only,with_s,125,125,1,true
+Q09,monomicrobial_specimens_only,difference_vs_primary_pp,-0.2,-0.2,1,true
+Q09,monomicrobial_specimens_only,excluded_specimens_with_uncertain_composition,0,0,1,true
+Q09,monomicrobial_specimens_only,excluded_specimens_with_multiple_organism_codes,17,17,1,true
+Q09,monomicrobial_specimens_only,denominator,145,145,1,true
+Q09,monomicrobial_specimens_only,percent,86.2,86.2,1,true
+Q09,primary_lower_bound,with_s,140,140,1,true
+Q09,primary_lower_bound,difference_vs_primary_pp,0,0,1,true
+Q09,primary_lower_bound,excluded_specimens_with_uncertain_composition,,,1,true
+Q09,primary_lower_bound,excluded_specimens_with_multiple_organism_codes,,,1,true
+Q09,primary_lower_bound,denominator,162,162,1,true
+Q09,primary_lower_bound,percent,86.4,86.4,1,true
+Q09,extreme_scenario_all_c3_and_c5_positive,with_s,158,158,1,true
+Q09,extreme_scenario_all_c3_and_c5_positive,difference_vs_primary_pp,11.1,11.1,1,true
+Q09,extreme_scenario_all_c3_and_c5_positive,excluded_specimens_with_uncertain_composition,,,1,true
+Q09,extreme_scenario_all_c3_and_c5_positive,excluded_specimens_with_multiple_organism_codes,,,1,true
+Q09,extreme_scenario_all_c3_and_c5_positive,denominator,162,162,1,true
+Q09,extreme_scenario_all_c3_and_c5_positive,percent,97.5,97.5,1,true
+Q09,possible_orders_with_direct_s,with_s,147,147,1,true
+Q09,possible_orders_with_direct_s,difference_vs_primary_pp,4.3,4.3,1,true
+Q09,possible_orders_with_direct_s,excluded_specimens_with_uncertain_composition,,,1,true
+Q09,possible_orders_with_direct_s,excluded_specimens_with_multiple_organism_codes,,,1,true
+Q09,possible_orders_with_direct_s,denominator,162,162,1,true
+Q09,possible_orders_with_direct_s,percent,90.7,90.7,1,true
+Q09,prescription_source_without_additional_possible_agents,with_s,68,68,1,true
+Q09,prescription_source_without_additional_possible_agents,difference_vs_primary_pp,1.9,1.9,1,true
+Q09,prescription_source_without_additional_possible_agents,excluded_specimens_with_uncertain_composition,,,1,true
+Q09,prescription_source_without_additional_possible_agents,excluded_specimens_with_multiple_organism_codes,,,1,true
+Q09,prescription_source_without_additional_possible_agents,denominator,77,77,1,true
+Q09,prescription_source_without_additional_possible_agents,percent,88.3,88.3,1,true

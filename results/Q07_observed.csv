@@ -1,0 +1,9 @@
+category,primary_reason,patients,patients_with_definite_r,definite_r_pairs,with_definite_i,with_conflicting_test,with_definite_agent_without_ast_code,with_ast_code_but_no_test_at_index,with_possible_agent_with_s,with_unresolved_amp,with_possible_agent_without_definite_r
+1,at_least_one_s,140,1,1,1,0,70,1,34,1,63
+2,no_patients,0,0,0,0,0,0,0,0,0,0
+3,mapped_ast_code_but_no_test_at_index,1,0,0,0,0,0,1,0,0,0
+3,agent_without_mapped_ast_code,6,1,1,0,0,6,0,0,0,2
+4,no_active_iv_order_identified,4,0,0,0,0,0,0,0,0,0
+5,no_prescription_source,1,0,0,0,0,0,0,0,0,0
+5,possible_agents_only,7,0,0,0,0,0,0,4,0,7
+5,partly_interpretable_definite_regimen_with_possible_s_or_unresolved_amp,3,0,0,0,0,3,0,3,0,3

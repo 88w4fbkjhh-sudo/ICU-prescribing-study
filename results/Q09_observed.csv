@@ -1,0 +1,7 @@
+analysis,with_s,denominator,percent,difference_vs_primary_pp,excluded_specimens_with_multiple_organism_codes,excluded_specimens_with_uncertain_composition
+primary_lower_bound,140,162,86.4,0,,
+monomicrobial_specimens_only,125,145,86.2,-0.2,17,0
+prescription_source_without_additional_possible_agents,68,77,88.3,1.9,,
+definite_iv_without_additional_possible_agents,68,73,93.2,6.7,,
+possible_orders_with_direct_s,147,162,90.7,4.3,,
+extreme_scenario_all_c3_and_c5_positive,158,162,97.5,11.1,,

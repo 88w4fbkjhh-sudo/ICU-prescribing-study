@@ -1,0 +1,4 @@
+study_group,index_patients,eligible_patients,c2,c3,c4,c5,first_definite_pair_with_new_order,no_documented_s_pair_through_24h,icu_exit_without_definite_event,death_without_definite_event,uncertain_exposure_through_24h,unevaluable_panel_or_chronology,unstable_panel_in_full_index_cohort,evaluable_patients,events_with_an_earlier_possible_pair,interrupted_followup_with_uncertain_exposure,hours_min,hours_median,hours_max,followup_balance_difference
+TOTAL,162,22,0,7,4,11,14,3,1,2,2,0,0,17,7,0,0.13,5.82,22.2,0
+E. coli,106,12,0,4,3,5,8,0,1,2,1,0,0,8,3,0,0.13,4.3,11.55,0
+K. pneumoniae,56,10,0,3,1,6,6,3,0,0,1,0,0,9,4,0,2.37,12.87,22.2,0
